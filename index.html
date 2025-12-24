@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS TET Paper II – Hindi Pedagogy MCQ</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:10px;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h2{
+    text-align:center;
+    color:#2c3e50;
+}
+.timer{
+    text-align:center;
+    font-size:18px;
+    color:#c0392b;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+.question{
+    margin-bottom:15px;
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+.question p{
+    font-weight:bold;
+}
+.options label{
+    display:block;
+    margin:5px 0;
+    cursor:pointer;
+}
+.correct{
+    background:#d4edda;
+    padding:5px;
+}
+.wrong{
+    background:#f8d7da;
+    padding:5px;
+}
+button{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    background:#2ecc71;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#27ae60;
+}
+.result{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+    text-align:center;
+}
+footer{
+    margin-top:30px;
+    text-align:center;
+    font-size:14px;
+    font-weight:bold;
+    color:#2c3e50;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>TS TET Paper II – Hindi Pedagogy (30 MCQs)</h2>
+
+<div class="timer" id="timer">Time Left: 20:00</div>
+
+<form id="quizForm">
+
+<script>
+const questions = [
+{q:"हिंदी शिक्षण का मुख्य उद्देश्य क्या है?",o:["व्याकरण रटाना","भाषा कौशलों का विकास","परीक्षा पास कराना","अनुशासन सिखाना"],a:1},
+{q:"भाषा को संप्रेषण का माध्यम मानने वाली विधि कौन सी है?",o:["व्याकरण अनुवाद विधि","संप्रेषण विधि","व्याख्यान विधि","स्मृति विधि"],a:1},
+{q:"हिंदी व्याकरण शिक्षण के लिए सर्वोत्तम विधि कौन सी है?",o:["Deductive","Inductive","Lecture","Translation"],a:1},
+{q:"कविता शिक्षण का प्रमुख उद्देश्य क्या है?",o:["तथ्य याद करना","भावात्मक विकास","व्याकरण ज्ञान","शब्द गणना"],a:1},
+{q:"बाल केन्द्रित शिक्षण में शिक्षक की भूमिका क्या होती है?",o:["नियंत्रक","मार्गदर्शक","सत्ताधारी","परीक्षक"],a:1},
+{q:"हिंदी भाषा कौशल कितने हैं?",o:["2","3","4","5"],a:2},
+{q:"श्रवण कौशल विकसित करने की सर्वोत्तम गतिविधि कौन सी है?",o:["निबंध लेखन","कहानी सुनाना","व्याकरण अभ्यास","अनुच्छेद लेखन"],a:1},
+{q:"संरचनात्मक विधि किस पर बल देती है?",o:["अनुवाद","भाषा संरचना","नियम","परीक्षा"],a:1},
+{q:"गद्य शिक्षण का पहला चरण कौन सा है?",o:["प्रश्नोत्तर","भूमिका","पुनरावृत्ति","व्याख्या"],a:1},
+{q:"भाषा सीखने में त्रुटियाँ क्यों होती हैं?",o:["आलस्य","स्वाभाविक प्रक्रिया","शिक्षक दोष","पुस्तक दोष"],a:1},
+{q:"भाषा शिक्षण में TLM का अर्थ क्या है?",o:["Teaching Learning Material","Total Learning Method","Teacher Language Model","None"],a:0},
+{q:"Formative assessment का मुख्य उद्देश्य क्या है?",o:["अंक देना","सीखने में सुधार","रैंक देना","छात्र छांटना"],a:1},
+{q:"Remedial teaching किसके लिए की जाती है?",o:["तेज़ विद्यार्थी","कमज़ोर विद्यार्थी","सभी विद्यार्थी","परीक्षा समय"],a:1},
+{q:"भाषा अधिगम किस प्रकार होता है?",o:["रटने से","क्रियात्मक अनुभव से","दंड से","भय से"],a:1},
+{q:"भाषा शिक्षण में संवाद का उद्देश्य क्या है?",o:["शोर करना","संप्रेषण","अनुशासन","परीक्षा"],a:1},
+{q:"व्याकरण शिक्षण में उदाहरण से नियम निकालने की विधि?",o:["Deductive","Inductive","Lecture","Narration"],a:1},
+{q:"हिंदी शिक्षण में मूल्यांकन कब होना चाहिए?",o:["अंत में","लगातार","साल में एक बार","केवल परीक्षा"],a:1},
+{q:"भाषा सीखने में सबसे पहले कौन सा कौशल विकसित होता है?",o:["Writing","Reading","Listening","Speaking"],a:2},
+{q:"कविता शिक्षण में किस पर अधिक बल दिया जाता है?",o:["व्याकरण","भाव और रस","अनुवाद","तथ्य"],a:1},
+{q:"बाल केन्द्रित शिक्षण का आधार क्या है?",o:["पाठ्यपुस्तक","बच्चे की आवश्यकता","परीक्षा","शिक्षक"],a:1},
+{q:"Drill का प्रयोग क्यों किया जाता है?",o:["रटने के लिए","अभ्यास के लिए","डर के लिए","दंड के लिए"],a:1},
+{q:"हिंदी शिक्षण में सबसे प्रभावी विधि कौन सी है?",o:["Lecture","Communicative","Translation","Memory"],a:1},
+{q:"शिक्षक द्वारा कहानी सुनाना किस कौशल को विकसित करता है?",o:["Writing","Listening","Grammar","Reading"],a:1},
+{q:"पुनरावृत्ति का उद्देश्य क्या है?",o:["समय नष्ट","सीख पक्का करना","डर","अंक"],a:1},
+{q:"सीखने की प्रक्रिया में छात्र की भूमिका क्या है?",o:["निष्क्रिय","सक्रिय","डरपोक","मौन"],a:1},
+{q:"भाषा शिक्षण में शिक्षक की भूमिका क्या है?",o:["सत्ताधारी","मार्गदर्शक","दंडाधिकारी","परीक्षक"],a:1},
+{q:"भाषा शिक्षण में जीवन से जुड़ी भाषा का अर्थ क्या है?",o:["कठिन शब्द","वास्तविक जीवन से संबंधित भाषा","केवल पुस्तक भाषा","नियम आधारित भाषा"],a:1},
+{q:"भाषा शिक्षण में ICT का उपयोग क्यों किया जाता है?",o:["मनोरंजन","रुचि और सहभागिता बढ़ाने","समय नष्ट","कठिनता बढ़ाने"],a:1},
+{q:"भाषा सीखने में चारों कौशल क्यों आवश्यक हैं?",o:["परीक्षा के लिए","समग्र भाषा विकास के लिए","समय भरने के लिए","नियमों के लिए"],a:1},
+{q:"हिंदी शिक्षण का अंतिम लक्ष्य क्या है?",o:["अंक","संप्रेषण दक्षता","रटना","परीक्षा"],a:1}
+];
+
+questions.forEach((item,i)=>{
+document.write(`<div class="question">
+<p>Q${i+1}. ${item.q}</p>
+<div class="options">
+${item.o.map((opt,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`).join("")}
+</div></div>`);
+});
+</script>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+</form>
+
+<div class="result" id="result"></div>
+
+<footer>
+Prepared & Designed by<br>
+A Muninder Raju<br>
+GHM ZPHS CHINCHOLI B Nirmal Dist<br>
+muninderadluri@gmail.com
+</footer>
+
+</div>
+
+<script>
+let time=20*60;
+const timer=document.getElementById("timer");
+const interval=setInterval(()=>{
+let m=Math.floor(time/60);
+let s=time%60;
+timer.textContent=`Time Left: ${m}:${s<10?'0'+s:s}`;
+time--;
+if(time<0){clearInterval(interval);submitQuiz();}
+},1000);
+
+function submitQuiz(){
+let score=0;
+questions.forEach((q,i)=>{
+let sel=document.querySelector(`input[name=q${i}]:checked`);
+if(sel){
+let labels=document.getElementsByName(`q${i}`);
+labels.forEach(l=>{
+if(l.value==q.a && l.checked){score++;l.parentElement.classList.add("correct");}
+else if(l.checked && l.value!=q.a){l.parentElement.classList.add("wrong");}
+});
+}
+});
+let percent=(score/30*100).toFixed(2);
+document.getElementById("result").innerHTML=
+`Score: ${score}/30 <br> Percentage: ${percent}%`;
+}
+</script>
+
+</body>
+</html>
